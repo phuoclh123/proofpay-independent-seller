@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Northwind Data Seller — Independent ProofPay Peer</title>
+<style>body{font-family:system-ui,sans-serif;background:#080e18;color:#f1f5f9;margin:0;padding:48px 20px}main{max-width:760px;margin:auto}h1{font-size:2rem}a{color:#35c8f2}code{background:#121f30;padding:2px 6px;border-radius:6px;word-break:break-all}.card{background:#0d1624;border:1px solid #ffffff22;border-radius:16px;padding:20px;margin:16px 0}p{color:#cbd5e1;line-height:1.6}</style></head>
+<body><main>
+<h1>Northwind Data Seller</h1>
+<p>An <strong>independent seller deployment</strong> for <a href="https://phuoclh123.github.io/proofpay-agent-web/">ProofPay Agent Web</a>: separate repository and origin, published manifest/network, and an executable browser front-agent. Honest scope: built by the same team as ProofPay to prove cross-origin peer execution — <strong>not a third-party company, no real-money settlement, sample data only</strong>.</p>
+<div class="card"><h2>Peer endpoints</h2>
+<p>Manifest: <a href="agent-manifest.json"><code>agent-manifest.json</code></a><br>
+Network: <a href="northwind-seller.network.json"><code>northwind-seller.network.json</code></a><br>
+Front agent: <a href="seller-agent.js"><code>seller-agent.js</code></a> (<code>executeSellerFront</code>)</p>
+<p>Cross-origin peer URL for the ProofPay buyer external-peer field:<br>
+<code>https://cdn.jsdelivr.net/gh/phuoclh123/proofpay-independent-seller@main/northwind-seller</code></p>
+<p>Offers (seller-side, independent of buyer budget): stale $3 · premium $12 · fresh $7. A buyer receipt showing <code>northwind-seller $7.00</code> proves this seller — not the built-in $9 seller — answered.</p></div>
+<div class="card"><h2>Try it</h2><p>Open ProofPay, tick explicit consent, paste the peer URL above into “External peer URL”, budget $10, run. Expected: RELEASE $7.00 from peer origin <code>https://cdn.jsdelivr.net</code>. Budget $5 → REJECTED. No consent → peer is not contacted.</p></div>
+</main></body></html>

@@ -1,0 +1,1 @@
+{"buyer":"https://phuoclh123.github.io/proofpay-agent-web/","manifest":"agent-manifest.json","networks":[{"front_man":"seller_front","hocon":"northwind-seller.network.json","name":"northwind-seller"}],"note":"Peer URL for buyer external-peer field (cross-origin via jsDelivr): https://cdn.jsdelivr.net/gh/phuoclh123/proofpay-independent-seller@main/northwind-seller"}
