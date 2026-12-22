@@ -1,0 +1,14 @@
+import assert from 'node:assert';
+import {executeSellerFront} from '../seller-agent.js';
+let n=0; const ok=(c,m)=>{assert(c,m);n++;};
+const now=Date.now();
+const r=await executeSellerFront({need:'fresh dataset',required_schema:'dataset-v1',now});
+ok(r.seller_id==='northwind-seller'&&r.front_agent==='seller_front','identity');
+ok(r.offers.map(o=>o.price_usd).join(',')==='3,12,7','seller-side prices 3/12/7 independent of budget');
+ok(r.dataset.rows.length===4&&r.dataset.rows[0].source==='sample-northwind','own dataset');
+ok(/^[0-9a-f]{64}$/.test(r.dataset_sha256),'proof hash');
+const bad=await executeSellerFront({required_schema:'dataset-v2',now});
+ok(bad.status==='rejected'&&bad.offers.length===0,'unsupported schema rejected');
+const tamper=await executeSellerFront({required_schema:'dataset-v1',now,test_mode:'tamper-proof'});
+ok(tamper.offers.find(o=>o.id==='northwind-seller').proof_sha256==='0'.repeat(64),'tamper mode zeroes proof');
+console.log(`SELLER TESTS PASS (${n} assertions) offers northwind-stale:$3 northwind-premium:$12 northwind-seller:$7`);
